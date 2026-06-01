@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Studio Addict — Viral Shorts Generator (9:16)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>Viral Shorts Generator</h1>
+        <span class="tag">9:16 &middot; 1080&times;1920 &middot; ~33s</span>
+      </div>
+      <div class="controls">
+        <button id="playBtn" class="btn primary">&#9654; Play</button>
+        <button id="restartBtn" class="btn">&#8635; Restart</button>
+        <button id="recordBtn" class="btn record">&#9679; Record &amp; Export</button>
+        <label class="btn file">
+          &#127908; Load Voiceover
+          <input id="voiceInput" type="file" accept="audio/*" hidden />
+        </label>
+        <label class="mute">
+          <input id="muteSfx" type="checkbox" /> Mute SFX/Music
+        </label>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="phone">
+        <canvas id="stage" width="1080" height="1920"></canvas>
+        <div id="recDot" class="recdot" hidden>&#9679; REC</div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h2>Status</h2>
+          <div id="status" class="status">Ready. Press Play to preview, or Record &amp; Export for a video file.</div>
+          <div class="timecode"><span id="tc">00.00</span> / <span id="total">33.50</span>s</div>
+          <div class="scrub"><div id="scrubFill" class="scrubFill"></div></div>
+        </div>
+        <div class="panel">
+          <h2>How to export your final video</h2>
+          <ol>
+            <li>(Optional) <b>Load Voiceover</b> &mdash; drop in your recorded audio.</li>
+            <li>Click <b>Record &amp; Export</b>. The full ~33s edit renders in real time.</li>
+            <li>A <code>.webm</code> downloads automatically when it finishes.</li>
+            <li>Convert to MP4 (optional): <code>ffmpeg -i short.webm -c:v libx264 -pix_fmt yuv420p short.mp4</code></li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h2>Timeline</h2>
+          <ul id="timelineList" class="timeline"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/effects.js"></script>
+  <script src="js/captions.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

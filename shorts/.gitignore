@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+# preview PNGs are dev artifacts; keep the rendered .mp4 preview only
+preview/*.png
+*.webm
+.DS_Store
