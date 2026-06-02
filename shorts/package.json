@@ -1,0 +1,19 @@
+{
+  "name": "yt-studio-addict-short",
+  "version": "1.0.0",
+  "description": "Canvas-based motion-graphics engine that generates a vertical 9:16 YouTube Short (creator-coaching niche) with Hormozi-style captions, kinetic typography, effects and synthesized sound design. Runs in the browser; can also render a silent MP4 preview headlessly.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "validate": "node scripts/validate-timeline.js",
+    "frames": "node scripts/render-frames.js",
+    "render": "node scripts/render-video.js",
+    "check": "node scripts/validate-timeline.js && node scripts/render-frames.js"
+  },
+  "keywords": ["youtube-shorts", "canvas", "motion-graphics", "captions", "video", "9:16"],
+  "license": "MIT",
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@napi-rs/canvas": "^0.1.0"
+  }
+}
